@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { useMargin } from '../../context/MarginContext';
-import { Layers, Plus, DollarSign, Edit2, Save, Trash2, CheckCircle2 } from 'lucide-react';
+import { Layers, Plus, DollarSign, Edit2, Save, Trash2, CheckCircle2, Scale, Sparkles } from 'lucide-react';
 import { formatCurrency } from '../../lib/economics';
+import { SubcontractorBenchmarkModal } from '../benchmarks/SubcontractorBenchmarkModal';
 
 export const ServicesAndCosts: React.FC = () => {
   const { services, updateServicePrice, policy } = useMargin();
   const [editingServiceId, setEditingServiceId] = useState<string | null>(null);
   const [editPrice, setEditPrice] = useState<number>(0);
+  const [benchmarkService, setBenchmarkService] = useState<{ role: string; rate: number } | null>(null);
 
   const handleStartEdit = (serviceId: string, currentPrice: number) => {
     setEditingServiceId(serviceId);
@@ -20,17 +22,27 @@ export const ServicesAndCosts: React.FC = () => {
 
   return (
     <div className="p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto space-y-6 sm:space-y-8">
-      <div className="border-b border-slate-200 dark:border-slate-800 pb-5 transition-colors">
-        <div className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 mb-1">
-          <Layers className="w-3.5 h-3.5" />
-          <span>Service Catalog & Unit Economics</span>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5 transition-colors">
+        <div>
+          <div className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 mb-1">
+            <Layers className="w-3.5 h-3.5" />
+            <span>Service Catalog & Unit Economics</span>
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+            Commercial Service Baselines & Cost Structures
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Configured unit economics used by MARGIN to automatically estimate raw job expenses.
+          </p>
         </div>
-        <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
-          Commercial Service Baselines & Cost Structures
-        </h2>
-        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-          Configured unit economics used by MARGIN to automatically estimate raw job expenses.
-        </p>
+
+        <button
+          onClick={() => setBenchmarkService({ role: 'Lead AV Rigging Technician', rate: 650 })}
+          className="px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 shadow-xs flex items-center gap-2 transition-transform active:scale-95 shrink-0"
+        >
+          <Scale className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+          <span>Regional Subcontractor Benchmark</span>
+        </button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
@@ -95,19 +107,37 @@ export const ServicesAndCosts: React.FC = () => {
                 <div className="flex justify-between"><span>Sundries / Admin:</span> <span className="font-mono text-slate-900 dark:text-white font-medium">${svc.defaultCostBreakdown.other}</span></div>
               </div>
 
-              {!isEditing && (
+              <div className="grid grid-cols-2 gap-2 pt-1">
+                {!isEditing && (
+                  <button
+                    onClick={() => handleStartEdit(svc.id, svc.basePrice)}
+                    className="py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center justify-center gap-1.5 transition-colors min-h-[38px]"
+                  >
+                    <Edit2 className="w-3.5 h-3.5" />
+                    <span>Adjust Price</span>
+                  </button>
+                )}
                 <button
-                  onClick={() => handleStartEdit(svc.id, svc.basePrice)}
-                  className="w-full py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center justify-center gap-1.5 transition-colors min-h-[38px]"
+                  onClick={() => setBenchmarkService({ role: svc.name, rate: svc.defaultCostBreakdown.labour || 650 })}
+                  className="py-2 px-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-xs font-bold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 flex items-center justify-center gap-1.5 transition-colors min-h-[38px]"
                 >
-                  <Edit2 className="w-3.5 h-3.5" />
-                  <span>Adjust Baseline Pricing</span>
+                  <Scale className="w-3.5 h-3.5" />
+                  <span>Market Index</span>
                 </button>
-              )}
+              </div>
             </div>
           );
         })}
       </div>
+
+      {benchmarkService && (
+        <SubcontractorBenchmarkModal
+          isOpen={!!benchmarkService}
+          onClose={() => setBenchmarkService(null)}
+          initialRole={benchmarkService.role}
+          initialRate={benchmarkService.rate}
+        />
+      )}
     </div>
   );
 };

@@ -18,6 +18,7 @@ import {
   UserCheck,
   X,
   Calculator,
+  RefreshCw,
 } from 'lucide-react';
 import { formatCurrency } from '../../lib/economics';
 
@@ -55,6 +56,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isMobileOpen, onCloseMobile })
     { id: 'activity', label: 'Recent Activity', icon: Bot },
     { id: 'services', label: 'Services & Rates', icon: Layers },
     { id: 'customers', label: 'Client Directory', icon: Users },
+    { id: 'integrations', label: 'ERP & Webhooks', icon: RefreshCw, badge: 'Live' },
     { id: 'settings', label: 'Profit Settings', icon: Settings },
   ];
 

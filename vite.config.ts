@@ -6,6 +6,8 @@ import {
   handleEvaluateOpportunity,
   handleSimulateScenario,
   handleProfitAutopsy,
+  handleOcrInvoice,
+  handleBenchmarkSupplier,
 } from './src/server/apiHandler';
 
 function apiPlugin(): Plugin {
@@ -50,6 +52,20 @@ function apiPlugin(): Plugin {
 
           if (url === '/api/profit-autopsy' && req.method === 'POST') {
             const result = await handleProfitAutopsy(body);
+            res.setHeader('Content-Type', 'application/json');
+            res.end(JSON.stringify(result));
+            return;
+          }
+
+          if (url === '/api/ocr-invoice' && req.method === 'POST') {
+            const result = await handleOcrInvoice(body);
+            res.setHeader('Content-Type', 'application/json');
+            res.end(JSON.stringify(result));
+            return;
+          }
+
+          if (url === '/api/benchmark-supplier' && req.method === 'POST') {
+            const result = await handleBenchmarkSupplier(body);
             res.setHeader('Content-Type', 'application/json');
             res.end(JSON.stringify(result));
             return;

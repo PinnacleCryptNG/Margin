@@ -21,6 +21,7 @@ import { AgentObservability } from './components/activity/AgentObservability';
 import { ServicesAndCosts } from './components/settings/ServicesAndCosts';
 import { CustomerLedger } from './components/settings/CustomerLedger';
 import { CommercialPolicySettings } from './components/settings/CommercialPolicySettings';
+import { IntegrationsHub } from './components/settings/IntegrationsHub';
 
 const MainLayout: React.FC = () => {
   const { activeTab, currentUser } = useMargin();
@@ -80,6 +81,8 @@ const MainLayout: React.FC = () => {
         return <CustomerLedger />;
       case 'settings':
         return <CommercialPolicySettings />;
+      case 'integrations':
+        return <IntegrationsHub />;
       default:
         return <ExecutiveOverview />;
     }

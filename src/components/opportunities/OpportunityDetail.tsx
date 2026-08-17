@@ -16,8 +16,10 @@ import {
   ShieldCheck,
   RotateCcw,
   Zap,
+  Scale,
 } from 'lucide-react';
 import { formatCurrency } from '../../lib/economics';
+import { SubcontractorBenchmarkModal } from '../benchmarks/SubcontractorBenchmarkModal';
 
 export const OpportunityDetail: React.FC = () => {
   const {
@@ -34,6 +36,7 @@ export const OpportunityDetail: React.FC = () => {
 
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [customQuotePrice, setCustomQuotePrice] = useState<number | ''>('');
+  const [isBenchmarkOpen, setIsBenchmarkOpen] = useState(false);
 
   const opp = opportunities.find((o) => o.id === activeOpportunityId);
 
@@ -123,7 +126,13 @@ export const OpportunityDetail: React.FC = () => {
                 <DollarSign className="w-4 h-4 text-emerald-500" />
                 Deterministic Job Economics
               </h3>
-              <span className="text-[10px] font-mono text-slate-400">Fixed Math</span>
+              <button
+                onClick={() => setIsBenchmarkOpen(true)}
+                className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1"
+              >
+                <Scale className="w-3 h-3" />
+                <span>Benchmark Rates</span>
+              </button>
             </div>
 
             {/* Cost Breakdown Table */}
@@ -361,6 +370,13 @@ export const OpportunityDetail: React.FC = () => {
           )}
         </div>
       </div>
+
+      <SubcontractorBenchmarkModal
+        isOpen={isBenchmarkOpen}
+        onClose={() => setIsBenchmarkOpen(false)}
+        initialRole="Lead AV Rigging Technician"
+        initialRate={opp.economics.labour || 650}
+      />
     </div>
   );
 };
