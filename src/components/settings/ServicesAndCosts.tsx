@@ -19,59 +19,59 @@ export const ServicesAndCosts: React.FC = () => {
   };
 
   return (
-    <div className="p-8 max-w-6xl mx-auto space-y-6">
-      <div className="border-b border-slate-200 pb-5">
-        <div className="text-xs font-bold uppercase tracking-wider text-emerald-600 flex items-center gap-1.5 mb-1">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto space-y-6 sm:space-y-8">
+      <div className="border-b border-slate-200 dark:border-slate-800 pb-5 transition-colors">
+        <div className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 mb-1">
           <Layers className="w-3.5 h-3.5" />
-          Service Catalog & Unit Economics
+          <span>Service Catalog & Unit Economics</span>
         </div>
-        <h2 className="text-2xl font-black text-slate-900 tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
           Commercial Service Baselines & Cost Structures
         </h2>
-        <p className="text-xs text-slate-500 mt-1">
+        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
           Configured unit economics used by MARGIN to automatically estimate raw job expenses.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
         {services.map((svc) => {
           const totalCost = (Object.values(svc.defaultCostBreakdown) as number[]).reduce((a: number, b: number) => a + b, 0);
           const margin = svc.basePrice > 0 ? Math.round(((svc.basePrice - totalCost) / svc.basePrice) * 1000) / 10 : 0;
           const isEditing = editingServiceId === svc.id;
 
           return (
-            <div key={svc.id} className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
+            <div key={svc.id} className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4 transition-colors">
               <div className="flex items-start justify-between">
                 <div>
-                  <h3 className="font-bold text-base text-slate-900">{svc.name}</h3>
-                  <p className="text-xs text-slate-500 mt-0.5">{svc.description}</p>
+                  <h3 className="font-bold text-base text-slate-900 dark:text-white">{svc.name}</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{svc.description}</p>
                 </div>
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 uppercase">
+                <span className="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 uppercase">
                   {svc.category}
                 </span>
               </div>
 
               {/* Price & Target Margin */}
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+              <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
                 <div>
                   <div className="text-[10px] uppercase font-bold text-slate-400">Baseline Catalog Price</div>
                   {isEditing ? (
-                    <div className="flex items-center gap-2 mt-1">
+                    <div className="flex items-center gap-2 mt-1.5">
                       <input
                         type="number"
                         value={editPrice}
                         onChange={(e) => setEditPrice(Number(e.target.value))}
-                        className="w-28 px-2 py-1 bg-white border rounded text-xs font-mono font-bold"
+                        className="w-28 px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-mono font-bold text-slate-900 dark:text-white"
                       />
                       <button
                         onClick={() => handleSave(svc.id)}
-                        className="px-2 py-1 bg-emerald-600 text-white rounded text-xs font-bold"
+                        className="px-3 py-1.5 bg-emerald-500 text-slate-950 rounded-lg text-xs font-bold shadow-xs hover:bg-emerald-400 min-h-[32px]"
                       >
                         Save
                       </button>
                     </div>
                   ) : (
-                    <div className="font-mono text-xl font-black text-slate-900 mt-0.5">
+                    <div className="font-mono text-xl font-black text-slate-900 dark:text-white mt-0.5">
                       {formatCurrency(svc.basePrice, policy.currency)}
                     </div>
                   )}
@@ -79,26 +79,26 @@ export const ServicesAndCosts: React.FC = () => {
 
                 <div className="text-right">
                   <div className="text-[10px] uppercase font-bold text-slate-400">Catalog Margin</div>
-                  <div className={`font-mono text-xl font-black mt-0.5 ${margin < policy.minimumMarginPercent ? 'text-rose-600' : 'text-emerald-600'}`}>
+                  <div className={`font-mono text-xl font-black mt-0.5 ${margin < policy.minimumMarginPercent ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
                     {margin}%
                   </div>
                 </div>
               </div>
 
               {/* Cost Component Breakdown */}
-              <div className="space-y-1.5 text-xs text-slate-600 pt-2 border-t border-slate-100">
-                <div className="text-[11px] font-bold uppercase text-slate-400 mb-1">Standard Cost Breakdown</div>
-                <div className="flex justify-between"><span>Direct Materials:</span> <span className="font-mono">${svc.defaultCostBreakdown.materials}</span></div>
-                <div className="flex justify-between"><span>Crew Labour:</span> <span className="font-mono">${svc.defaultCostBreakdown.labour}</span></div>
-                <div className="flex justify-between"><span>Transport & Logistics:</span> <span className="font-mono">${svc.defaultCostBreakdown.transport}</span></div>
-                <div className="flex justify-between"><span>Suppliers / Rentals:</span> <span className="font-mono">${svc.defaultCostBreakdown.suppliers}</span></div>
-                <div className="flex justify-between"><span>Sundries / Admin:</span> <span className="font-mono">${svc.defaultCostBreakdown.other}</span></div>
+              <div className="space-y-1.5 text-xs text-slate-600 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <div className="text-[11px] font-bold uppercase text-slate-400 dark:text-slate-500 mb-1">Standard Cost Breakdown</div>
+                <div className="flex justify-between"><span>Direct Materials:</span> <span className="font-mono text-slate-900 dark:text-white font-medium">${svc.defaultCostBreakdown.materials}</span></div>
+                <div className="flex justify-between"><span>Crew Labour:</span> <span className="font-mono text-slate-900 dark:text-white font-medium">${svc.defaultCostBreakdown.labour}</span></div>
+                <div className="flex justify-between"><span>Transport & Logistics:</span> <span className="font-mono text-slate-900 dark:text-white font-medium">${svc.defaultCostBreakdown.transport}</span></div>
+                <div className="flex justify-between"><span>Suppliers / Rentals:</span> <span className="font-mono text-slate-900 dark:text-white font-medium">${svc.defaultCostBreakdown.suppliers}</span></div>
+                <div className="flex justify-between"><span>Sundries / Admin:</span> <span className="font-mono text-slate-900 dark:text-white font-medium">${svc.defaultCostBreakdown.other}</span></div>
               </div>
 
               {!isEditing && (
                 <button
                   onClick={() => handleStartEdit(svc.id, svc.basePrice)}
-                  className="w-full py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 flex items-center justify-center gap-1.5"
+                  className="w-full py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center justify-center gap-1.5 transition-colors min-h-[38px]"
                 >
                   <Edit2 className="w-3.5 h-3.5" />
                   <span>Adjust Baseline Pricing</span>

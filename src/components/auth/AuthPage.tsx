@@ -19,7 +19,6 @@ export const AuthPage: React.FC = () => {
     register,
     quickDemoLogin,
     setActiveTab,
-    customers,
     theme,
     toggleTheme,
     policy,
@@ -32,7 +31,6 @@ export const AuthPage: React.FC = () => {
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
-  const [selectedCustomerId, setSelectedCustomerId] = useState('');
 
   const handleRoleChange = (newRole: 'owner' | 'customer') => {
     setRole(newRole);
@@ -46,13 +44,12 @@ export const AuthPage: React.FC = () => {
         email: email.trim() || (role === 'owner' ? 'owner@company.com' : 'client@company.com'),
         role,
         company: company.trim() || (role === 'owner' ? policy.name : 'Client Org'),
-        customerId: role === 'customer' ? (selectedCustomerId || customers[0]?.id) : undefined,
       });
     } else {
       login(
         email.trim() || (role === 'owner' ? 'owner@company.com' : 'client@company.com'),
         role,
-        role === 'customer' ? (selectedCustomerId || customers[0]?.id) : undefined,
+        undefined,
         name.trim() || undefined
       );
     }
@@ -185,24 +182,6 @@ export const AuthPage: React.FC = () => {
                   </div>
                 </div>
               </>
-            )}
-
-            {role === 'customer' && !isRegisterMode && (
-              <div>
-                <label className="block font-medium text-slate-700 dark:text-slate-300 mb-1">Select Client Account</label>
-                <select
-                  value={selectedCustomerId}
-                  onChange={(e) => setSelectedCustomerId(e.target.value)}
-                  className="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-emerald-500 focus:bg-white dark:focus:bg-slate-950"
-                >
-                  <option value="">-- Select client account (optional) --</option>
-                  {customers.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.name} {c.company ? `(${c.company})` : ''}
-                    </option>
-                  ))}
-                </select>
-              </div>
             )}
 
             <div>
