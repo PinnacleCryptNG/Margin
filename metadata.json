@@ -1,0 +1,6 @@
+{
+  "name": "MARGIN - Commercial Decision Engine",
+  "description": "The commercial decision and execution system for project-based businesses. Turns enquiries into calculated commercial decisions, quotes, and profit-protected execution.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
