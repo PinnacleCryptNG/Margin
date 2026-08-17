@@ -22,8 +22,9 @@ import { CustomerLedger } from './components/settings/CustomerLedger';
 import { CommercialPolicySettings } from './components/settings/CommercialPolicySettings';
 
 const MainLayout: React.FC = () => {
-  const { activeTab, currentUser, setActiveTab } = useMargin();
+  const { activeTab, currentUser } = useMargin();
   const [isNewEnquiryModalOpen, setIsNewEnquiryModalOpen] = useState(false);
+  const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
 
   // Full-page standalone views
   if (activeTab === 'start') {
@@ -80,15 +81,21 @@ const MainLayout: React.FC = () => {
   };
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-slate-100 dark:bg-slate-950 font-sans text-slate-900 dark:text-slate-100 antialiased selection:bg-emerald-500 selection:text-slate-950 transition-colors">
-      {/* Persistent Left Sidebar */}
-      <Sidebar />
+    <div className="flex h-screen w-screen overflow-hidden bg-slate-50 dark:bg-slate-950 font-sans text-slate-900 dark:text-slate-100 antialiased selection:bg-emerald-500 selection:text-slate-950 transition-colors">
+      {/* Persistent Desktop Sidebar & Mobile Drawer */}
+      <Sidebar
+        isMobileOpen={isMobileNavOpen}
+        onCloseMobile={() => setIsMobileNavOpen(false)}
+      />
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
-        <Header onOpenNewEnquiry={() => setIsNewEnquiryModalOpen(true)} />
+        <Header
+          onOpenNewEnquiry={() => setIsNewEnquiryModalOpen(true)}
+          onToggleMobileNav={() => setIsMobileNavOpen(!isMobileNavOpen)}
+        />
 
-        <main className="flex-1 overflow-y-auto bg-slate-100/70 dark:bg-slate-950/70 pb-16 transition-colors">
+        <main className="flex-1 overflow-y-auto bg-slate-50/80 dark:bg-slate-950/80 transition-colors">
           {renderActiveView()}
         </main>
       </div>

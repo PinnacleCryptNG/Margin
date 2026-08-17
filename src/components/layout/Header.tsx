@@ -3,29 +3,28 @@ import { useMargin } from '../../context/MarginContext';
 import {
   Sparkles,
   Plus,
-  Bot,
   AlertTriangle,
   CheckCircle,
   X,
   Info,
   Sliders,
-  DollarSign,
-  Calendar,
-  Layers,
   Sun,
   Moon,
   LogOut,
-  User,
   Home,
+  Menu,
 } from 'lucide-react';
-import { formatCurrency } from '../../lib/economics';
 
-export const Header: React.FC<{ onOpenNewEnquiry: () => void }> = ({ onOpenNewEnquiry }) => {
+interface HeaderProps {
+  onOpenNewEnquiry: () => void;
+  onToggleMobileNav?: () => void;
+}
+
+export const Header: React.FC<HeaderProps> = ({ onOpenNewEnquiry, onToggleMobileNav }) => {
   const {
     policy,
     activeTab,
     setActiveTab,
-    pendingDecisionsCount,
     toasts,
     removeToast,
     theme,
@@ -33,39 +32,38 @@ export const Header: React.FC<{ onOpenNewEnquiry: () => void }> = ({ onOpenNewEn
     currentUser,
     logout,
     getGreeting,
-    currentTimeString,
   } = useMargin();
 
   const getTabTitle = () => {
     switch (activeTab) {
       case 'overview':
-        return 'Executive Attention Queue';
+        return "Today's Overview";
       case 'flagship_demo':
-        return 'Flagship Demo Flow (End-to-End)';
+        return 'Interactive Walkthrough';
       case 'opportunities':
-        return 'Opportunities & Commercial Decisions';
+        return 'Enquiries & Pricing';
       case 'opportunity_detail':
-        return 'Commercial Opportunity Detail';
+        return 'Enquiry Details';
       case 'quotes':
-        return 'Quotes & Conversion';
+        return 'Quotes & Proposals';
       case 'jobs':
-        return 'Active Jobs & Margin Sentinels';
+        return 'Active Jobs';
       case 'job_detail':
-        return 'Job Operations & Economics';
+        return 'Job Details & Costs';
       case 'simulator':
-        return 'Pricing & Cost Scenario Simulator';
+        return 'What-If Price Calculator';
       case 'autopsy':
-        return 'Profit Autopsy & Learning Vault';
+        return 'Completed Job Review';
       case 'risks':
-        return 'Risk Sentinels & Collections';
+        return 'Profit & Payment Alerts';
       case 'activity':
-        return 'Agent Observability & Audit Trail';
+        return 'Recent Activity Log';
       case 'services':
-        return 'Services Catalog & Unit Economics';
+        return 'Services & Rates';
       case 'customers':
-        return 'Customer Memory & Relationship Value';
+        return 'Client Directory';
       case 'settings':
-        return 'Commercial Policy & Margin Guardrails';
+        return 'Profit Settings & Rules';
       default:
         return 'MARGIN';
     }
@@ -73,36 +71,44 @@ export const Header: React.FC<{ onOpenNewEnquiry: () => void }> = ({ onOpenNewEn
 
   return (
     <>
-      <header className="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 flex items-center justify-between shrink-0 sticky top-0 z-20 transition-colors">
-        <div className="flex items-center gap-4">
+      <header className="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 flex items-center justify-between shrink-0 sticky top-0 z-20 transition-colors">
+        <div className="flex items-center gap-3">
+          {/* Mobile Navigation Toggle Button */}
+          <button
+            onClick={onToggleMobileNav}
+            className="p-2 -ml-1 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 md:hidden focus:outline-none min-h-[44px] min-w-[44px] flex items-center justify-center"
+            title="Open menu"
+            aria-label="Open menu"
+          >
+            <Menu className="w-5 h-5" />
+          </button>
+
           <div>
-            <h1 className="text-base sm:text-lg font-black text-slate-900 dark:text-white tracking-tight leading-none">
+            <h1 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-tight leading-none">
               {getTabTitle()}
             </h1>
-            <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-2">
-              <span className="font-semibold text-slate-800 dark:text-slate-200">{getGreeting()}</span>
+            <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1.5 sm:gap-2">
+              <span className="font-medium text-slate-700 dark:text-slate-300">{getGreeting()}</span>
               {currentUser && (
                 <>
-                  <span className="text-slate-300 dark:text-slate-700">•</span>
-                  <span className="text-slate-600 dark:text-slate-300 font-medium">{currentUser.name}</span>
+                  <span className="text-slate-300 dark:text-slate-700 hidden sm:inline">•</span>
+                  <span className="text-slate-600 dark:text-slate-400 hidden sm:inline">{currentUser.name}</span>
                 </>
               )}
               <span className="text-slate-300 dark:text-slate-700">•</span>
-              <span className="font-mono text-[11px] text-slate-400 dark:text-slate-500">{currentTimeString}</span>
-              <span className="text-slate-300 dark:text-slate-700">•</span>
-              <span className="font-semibold text-emerald-600 dark:text-emerald-400">
-                Min Policy: {policy.minimumMarginPercent}%
+              <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+                Target: {policy.minimumMarginPercent}% margin
               </span>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-2.5">
           {/* Start / Home Page shortcut */}
           <button
             onClick={() => setActiveTab('start')}
-            className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors"
-            title="Return to Start / Landing Page"
+            className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors min-h-[40px] min-w-[40px] flex items-center justify-center"
+            title="Go to Home / Calculator"
           >
             <Home className="w-4 h-4" />
           </button>
@@ -111,7 +117,7 @@ export const Header: React.FC<{ onOpenNewEnquiry: () => void }> = ({ onOpenNewEn
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors"
+            className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors min-h-[40px] min-w-[40px] flex items-center justify-center"
             title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
           >
             {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-sky-500" />}
@@ -120,10 +126,10 @@ export const Header: React.FC<{ onOpenNewEnquiry: () => void }> = ({ onOpenNewEn
           {/* Flagship Guided Demo Button */}
           <button
             onClick={() => setActiveTab('flagship_demo')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
+            className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all min-h-[40px] ${
               activeTab === 'flagship_demo'
                 ? 'bg-emerald-600 text-white shadow-xs'
-                : 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900'
+                : 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/80 hover:bg-emerald-100 dark:hover:bg-emerald-900/80'
             }`}
           >
             <Sparkles className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -133,16 +139,16 @@ export const Header: React.FC<{ onOpenNewEnquiry: () => void }> = ({ onOpenNewEn
           {/* Quick Scenario Simulator Shortcut */}
           <button
             onClick={() => setActiveTab('simulator')}
-            className="hidden md:flex px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 items-center gap-1.5 transition-colors"
+            className="hidden lg:flex px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 items-center gap-1.5 transition-colors min-h-[40px]"
           >
             <Sliders className="w-3.5 h-3.5 text-slate-500" />
-            <span>Simulator</span>
+            <span>What-If</span>
           </button>
 
-          {/* New Commercial Enquiry Button */}
+          {/* New Enquiry Button */}
           <button
             onClick={onOpenNewEnquiry}
-            className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-100 shadow-xs flex items-center gap-1.5 transition-all"
+            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-100 shadow-xs flex items-center gap-1.5 transition-all min-h-[40px]"
           >
             <Plus className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">New Enquiry</span>
@@ -153,7 +159,7 @@ export const Header: React.FC<{ onOpenNewEnquiry: () => void }> = ({ onOpenNewEn
             <button
               onClick={logout}
               title="Sign Out"
-              className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 transition-colors"
+              className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 transition-colors min-h-[40px] min-w-[40px] flex items-center justify-center"
             >
               <LogOut className="w-4 h-4" />
             </button>
@@ -162,7 +168,7 @@ export const Header: React.FC<{ onOpenNewEnquiry: () => void }> = ({ onOpenNewEn
       </header>
 
       {/* Floating Toast Notification Stack */}
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-md w-full pointer-events-none">
+      <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-md w-full pointer-events-none px-4 sm:px-0">
         {toasts.map((toast) => (
           <div
             key={toast.id}
@@ -188,7 +194,7 @@ export const Header: React.FC<{ onOpenNewEnquiry: () => void }> = ({ onOpenNewEn
 
             <button
               onClick={() => removeToast(toast.id)}
-              className="text-slate-400 hover:text-white p-1 shrink-0"
+              className="text-slate-400 hover:text-white p-1 shrink-0 min-h-[32px] min-w-[32px] flex items-center justify-center"
             >
               <X className="w-3.5 h-3.5" />
             </button>
