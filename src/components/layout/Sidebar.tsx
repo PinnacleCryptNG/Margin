@@ -17,6 +17,7 @@ import {
   LogOut,
   UserCheck,
   X,
+  Calculator,
 } from 'lucide-react';
 import { formatCurrency } from '../../lib/economics';
 
@@ -47,6 +48,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isMobileOpen, onCloseMobile })
     { id: 'opportunities', label: 'Enquiries & Pricing', icon: Target },
     { id: 'quotes', label: 'Quotes & Proposals', icon: FileText },
     { id: 'jobs', label: 'Active Jobs', icon: Briefcase },
+    { id: 'quick_calculator', label: 'Quick Calculator', icon: Calculator },
     { id: 'simulator', label: 'What-If Calculator', icon: Sliders },
     { id: 'autopsy', label: 'Completed Job Review', icon: RotateCcw },
     { id: 'risks', label: 'Profit & Payment Alerts', icon: ShieldAlert },

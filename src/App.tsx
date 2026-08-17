@@ -4,6 +4,7 @@ import { Sidebar } from './components/layout/Sidebar';
 import { Header } from './components/layout/Header';
 import { StartPage } from './components/landing/StartPage';
 import { AuthPage } from './components/auth/AuthPage';
+import { QuickCalculatorPage } from './components/calculator/QuickCalculatorPage';
 import { CustomerPortal } from './components/customer/CustomerPortal';
 import { ExecutiveOverview } from './components/dashboard/ExecutiveOverview';
 import { FlagshipDemoFlow } from './components/demo/FlagshipDemoFlow';
@@ -33,6 +34,10 @@ const MainLayout: React.FC = () => {
 
   if (activeTab === 'auth') {
     return <AuthPage />;
+  }
+
+  if (activeTab === 'quick_calculator') {
+    return <QuickCalculatorPage />;
   }
 
   if (activeTab === 'customer_portal') {

@@ -28,23 +28,14 @@ export const AuthPage: React.FC = () => {
   const [role, setRole] = useState<'owner' | 'customer'>('owner');
   const [isRegisterMode, setIsRegisterMode] = useState(false);
 
-  const [email, setEmail] = useState('joan.miller@margin-engine.com');
-  const [password, setPassword] = useState('••••••••••••');
-  const [name, setName] = useState('Joan Miller');
-  const [company, setCompany] = useState('Apex Event Productions');
-  const [selectedCustomerId, setSelectedCustomerId] = useState(customers[0]?.id || 'cust_01');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [name, setName] = useState('');
+  const [company, setCompany] = useState('');
+  const [selectedCustomerId, setSelectedCustomerId] = useState('');
 
   const handleRoleChange = (newRole: 'owner' | 'customer') => {
     setRole(newRole);
-    if (newRole === 'owner') {
-      setEmail('joan.miller@margin-engine.com');
-      setName('Joan Miller');
-      setCompany(policy.name);
-    } else {
-      setEmail('sarah.jenkins@weddingevents.com');
-      setName('Sarah Jenkins');
-      setCompany('Sarah & Liam Wedding');
-    }
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -52,13 +43,18 @@ export const AuthPage: React.FC = () => {
     if (isRegisterMode) {
       register({
         name: name.trim() || (role === 'owner' ? 'Business Lead' : 'Client'),
-        email,
+        email: email.trim() || (role === 'owner' ? 'owner@company.com' : 'client@company.com'),
         role,
-        company,
-        customerId: role === 'customer' ? selectedCustomerId : undefined,
+        company: company.trim() || (role === 'owner' ? policy.name : 'Client Org'),
+        customerId: role === 'customer' ? (selectedCustomerId || customers[0]?.id) : undefined,
       });
     } else {
-      login(email, role, role === 'customer' ? selectedCustomerId : undefined, name);
+      login(
+        email.trim() || (role === 'owner' ? 'owner@company.com' : 'client@company.com'),
+        role,
+        role === 'customer' ? (selectedCustomerId || customers[0]?.id) : undefined,
+        name.trim() || undefined
+      );
     }
   };
 
@@ -166,8 +162,9 @@ export const AuthPage: React.FC = () => {
                     <input
                       type="text"
                       value={name}
+                      placeholder="e.g. Alex Morgan"
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full pl-9 pr-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-emerald-500 focus:bg-white dark:focus:bg-slate-950"
+                      className="w-full pl-9 pr-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-600 focus:outline-emerald-500 focus:bg-white dark:focus:bg-slate-950"
                       required
                     />
                     <User className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3 top-3" />
@@ -180,8 +177,9 @@ export const AuthPage: React.FC = () => {
                     <input
                       type="text"
                       value={company}
+                      placeholder="e.g. Acme Productions"
                       onChange={(e) => setCompany(e.target.value)}
-                      className="w-full pl-9 pr-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-emerald-500 focus:bg-white dark:focus:bg-slate-950"
+                      className="w-full pl-9 pr-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-600 focus:outline-emerald-500 focus:bg-white dark:focus:bg-slate-950"
                     />
                     <Building className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3 top-3" />
                   </div>
@@ -197,6 +195,7 @@ export const AuthPage: React.FC = () => {
                   onChange={(e) => setSelectedCustomerId(e.target.value)}
                   className="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-emerald-500 focus:bg-white dark:focus:bg-slate-950"
                 >
+                  <option value="">-- Select client account (optional) --</option>
                   {customers.map((c) => (
                     <option key={c.id} value={c.id}>
                       {c.name} {c.company ? `(${c.company})` : ''}
@@ -212,8 +211,9 @@ export const AuthPage: React.FC = () => {
                 <input
                   type="email"
                   value={email}
+                  placeholder="name@example.com"
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-emerald-500 focus:bg-white dark:focus:bg-slate-950"
+                  className="w-full pl-9 pr-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-600 focus:outline-emerald-500 focus:bg-white dark:focus:bg-slate-950"
                   required
                 />
                 <Mail className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3 top-3" />
@@ -226,8 +226,9 @@ export const AuthPage: React.FC = () => {
                 <input
                   type="password"
                   value={password}
+                  placeholder="Enter your password"
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-emerald-500 focus:bg-white dark:focus:bg-slate-950"
+                  className="w-full pl-9 pr-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-600 focus:outline-emerald-500 focus:bg-white dark:focus:bg-slate-950"
                   required
                 />
                 <KeyRound className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3 top-3" />

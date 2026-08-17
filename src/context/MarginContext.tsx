@@ -31,6 +31,7 @@ import confetti from 'canvas-confetti';
 export type ActiveTab =
   | 'start'
   | 'auth'
+  | 'quick_calculator'
   | 'overview'
   | 'opportunities'
   | 'opportunity_detail'
@@ -97,6 +98,8 @@ interface MarginContextType {
   setDemoStep: (step: number) => void;
   nextDemoStep: () => void;
   resetDemo: () => void;
+  loadSampleData: () => void;
+  resetToZero: () => void;
   isEvaluating: boolean;
   totalProfitAtStake: number;
   pendingDecisionsCount: number;
@@ -139,56 +142,17 @@ export const MarginProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const [opportunities, setOpportunities] = useState<Opportunity[]>(() => {
     const saved = localStorage.getItem('margin_opportunities');
-    return saved ? JSON.parse(saved) : INITIAL_OPPORTUNITIES;
+    return saved ? JSON.parse(saved) : [];
   });
 
   const [quotes, setQuotes] = useState<Quote[]>(() => {
     const saved = localStorage.getItem('margin_quotes');
-    return saved
-      ? JSON.parse(saved)
-      : [
-          {
-            id: 'qt_101',
-            opportunityId: 'opp_02',
-            customerId: 'cust_04',
-            customerName: 'David Sterling',
-            title: 'Sterling Fall Gala Stage & Lighting',
-            items: [
-              {
-                description: 'Acoustic Backdrops & Modular Stage Framing',
-                quantity: 1,
-                unitPrice: 4200,
-                total: 4200,
-              },
-              {
-                description: 'VIP Lighting Architecture & Wireless Pinspots',
-                quantity: 1,
-                unitPrice: 2800,
-                total: 2800,
-              },
-              {
-                description: 'On-site Lead Sound & AV Technician Crew (16 hrs)',
-                quantity: 1,
-                unitPrice: 1500,
-                total: 1500,
-              },
-            ],
-            subtotal: 8500,
-            discountPercent: 0,
-            totalAmount: 8500,
-            depositRequired: 2550,
-            paymentTermsDays: 7,
-            validUntilDate: '2026-09-15',
-            status: 'sent',
-            generatedAt: '2026-08-15T10:00:00Z',
-            marginAtQuotedPrice: 41.4,
-          },
-        ];
+    return saved ? JSON.parse(saved) : [];
   });
 
   const [jobs, setJobs] = useState<Job[]>(() => {
     const saved = localStorage.getItem('margin_jobs');
-    return saved ? JSON.parse(saved) : INITIAL_JOBS;
+    return saved ? JSON.parse(saved) : [];
   });
 
   const [simulations, setSimulations] = useState<ScenarioSimulationResult[]>(() => {
@@ -1148,7 +1112,76 @@ export const MarginProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     });
   };
 
-  const totalProfitAtStake = 8420;
+  const loadSampleData = () => {
+    setOpportunities(INITIAL_OPPORTUNITIES);
+    setJobs(INITIAL_JOBS);
+    setQuotes([
+      {
+        id: 'qt_101',
+        opportunityId: 'opp_02',
+        customerId: 'cust_04',
+        customerName: 'David Sterling',
+        title: 'Sterling Fall Gala Stage & Lighting',
+        items: [
+          {
+            description: 'Acoustic Backdrops & Modular Stage Framing',
+            quantity: 1,
+            unitPrice: 4200,
+            total: 4200,
+          },
+          {
+            description: 'VIP Lighting Architecture & Wireless Pinspots',
+            quantity: 1,
+            unitPrice: 2800,
+            total: 2800,
+          },
+          {
+            description: 'On-site Lead Sound & AV Technician Crew (16 hrs)',
+            quantity: 1,
+            unitPrice: 1500,
+            total: 1500,
+          },
+        ],
+        subtotal: 8500,
+        discountPercent: 0,
+        totalAmount: 8500,
+        depositRequired: 2550,
+        paymentTermsDays: 7,
+        validUntilDate: '2026-09-15',
+        status: 'sent',
+        generatedAt: '2026-08-15T10:00:00Z',
+        marginAtQuotedPrice: 41.4,
+      },
+    ]);
+    addToast({
+      type: 'success',
+      title: 'Sample Data Loaded',
+      message: 'Demo commercial opportunities, quotes, and active jobs are now active.',
+    });
+  };
+
+  const resetToZero = () => {
+    setOpportunities([]);
+    setQuotes([]);
+    setJobs([]);
+    localStorage.removeItem('margin_opportunities');
+    localStorage.removeItem('margin_quotes');
+    localStorage.removeItem('margin_jobs');
+    addToast({
+      type: 'info',
+      title: 'Workspace Reset to 0',
+      message: 'All commercial enquiries, quotes, and active jobs have been set to 0.',
+    });
+  };
+
+  const totalProfitAtStake =
+    jobs.reduce((acc, j) => {
+      const margin = j.contractPrice - j.actualCost;
+      return acc + (margin > 0 ? margin : 0);
+    }, 0) +
+    quotes.reduce((acc, q) => {
+      return acc + (q.estimatedProfit || 0);
+    }, 0);
 
   const pendingDecisionsCount =
     opportunities.filter((o) => o.status === 'evaluated' && o.decision?.requiresApproval).length +
@@ -1195,6 +1228,8 @@ export const MarginProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         setDemoStep,
         nextDemoStep,
         resetDemo,
+        loadSampleData,
+        resetToZero,
         isEvaluating,
         totalProfitAtStake,
         pendingDecisionsCount,

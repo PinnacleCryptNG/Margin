@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useMargin } from '../../context/MarginContext';
 import {
   Sparkles,
@@ -13,10 +13,8 @@ import {
   Play,
   Briefcase,
   Sliders,
-  CheckCircle,
-  AlertCircle,
+  Calculator,
 } from 'lucide-react';
-import { calculateJobEconomics } from '../../lib/economics';
 
 export const StartPage: React.FC = () => {
   const {
@@ -27,27 +25,6 @@ export const StartPage: React.FC = () => {
     quickDemoLogin,
     currentUser,
   } = useMargin();
-
-  // Mini live pricing test on landing page
-  const [calcBudget, setCalcBudget] = useState(4500);
-  const [calcMaterials, setCalcMaterials] = useState(1400);
-  const [calcLabour, setCalcLabour] = useState(1100);
-  const [calcSuppliers, setCalcSuppliers] = useState(650);
-  const [calcTransport, setCalcTransport] = useState(300);
-
-  const previewEconomics = calculateJobEconomics(
-    calcBudget,
-    {
-      materials: calcMaterials,
-      labour: calcLabour,
-      transport: calcTransport,
-      suppliers: calcSuppliers,
-      other: 150,
-    },
-    25
-  );
-
-  const isProfitable = previewEconomics.marginPercent >= 25;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col selection:bg-emerald-500 selection:text-slate-950 transition-colors">
@@ -75,6 +52,16 @@ export const StartPage: React.FC = () => {
             title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
           >
             {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-sky-500" />}
+          </button>
+
+          {/* Dedicated Calculator Link */}
+          <button
+            onClick={() => setActiveTab('quick_calculator')}
+            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 flex items-center gap-1.5 transition-colors min-h-[40px] shadow-xs"
+          >
+            <Calculator className="w-3.5 h-3.5 text-emerald-500" />
+            <span className="hidden sm:inline">Profit Calculator</span>
+            <span className="sm:hidden">Calculator</span>
           </button>
 
           {/* Interactive Demo Button */}
@@ -142,11 +129,11 @@ export const StartPage: React.FC = () => {
           </button>
 
           <button
-            onClick={() => setActiveTab('auth')}
+            onClick={() => setActiveTab('quick_calculator')}
             className="w-full sm:w-auto px-6 py-3.5 sm:py-4 rounded-xl text-sm font-semibold bg-white hover:bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 flex items-center justify-center gap-2 transition-all min-h-[48px] shadow-xs"
           >
-            <Lock className="w-4 h-4 text-slate-500 dark:text-slate-400" />
-            <span>Sign In to Your Workspace</span>
+            <Calculator className="w-4 h-4 text-emerald-500" />
+            <span>Open Profit Calculator</span>
           </button>
         </div>
 
@@ -169,116 +156,29 @@ export const StartPage: React.FC = () => {
           </button>
         </div>
 
-        {/* Interactive Live Mini-Economics Sandbox on Start Page */}
+        {/* Dedicated Quick Profit Calculator Callout Banner */}
         <div className="pt-8 sm:pt-12 max-w-4xl mx-auto text-left">
-          <div className="p-5 sm:p-8 rounded-3xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-xl space-y-6 transition-colors">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800/80 pb-4">
-              <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                  Quick Profit Calculator
-                </span>
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white mt-0.5">Test a Client's Budget vs Your True Costs</h3>
+          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-white via-slate-50 to-emerald-50/40 dark:from-slate-900 dark:via-slate-950 dark:to-emerald-950/20 border border-slate-200 dark:border-slate-800 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 transition-colors">
+            <div className="space-y-2 max-w-xl">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 text-xs font-bold uppercase tracking-wider">
+                <Calculator className="w-3.5 h-3.5 text-emerald-500" />
+                <span>Dedicated Profit Calculator Tool</span>
               </div>
-              <div className="text-xs font-semibold text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-900 px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-800 self-start sm:self-auto">
-                Target Profit: 25% Margin
-              </div>
+              <h3 className="text-xl font-bold text-slate-950 dark:text-white tracking-tight">
+                Test any client budget vs your true project costs
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+                Calculate materials, crew labour, transport, and subcontractors starting from $0 with live margin warnings and minimum profitable counter-offer pricing.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Cost Inputs */}
-              <div className="space-y-4">
-                <div>
-                  <div className="flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                    <span>Client's Stated Budget</span>
-                    <span className="font-mono text-emerald-600 dark:text-emerald-400 font-bold">${calcBudget.toLocaleString()}</span>
-                  </div>
-                  <input
-                    type="range"
-                    min="2500"
-                    max="8000"
-                    step="100"
-                    value={calcBudget}
-                    onChange={(e) => setCalcBudget(Number(e.target.value))}
-                    className="w-full accent-emerald-500 cursor-pointer h-2 bg-slate-200 dark:bg-slate-800 rounded-lg"
-                  />
-                  <div className="flex justify-between text-[10px] text-slate-400 dark:text-slate-500 mt-1">
-                    <span>$2,500</span>
-                    <span>$5,250</span>
-                    <span>$8,000</span>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2.5 pt-1 text-xs">
-                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
-                    <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 block">Materials</span>
-                    <div className="font-mono font-bold text-slate-900 dark:text-white mt-1">${calcMaterials.toLocaleString()}</div>
-                  </div>
-                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
-                    <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 block">Crew & Labour</span>
-                    <div className="font-mono font-bold text-slate-900 dark:text-white mt-1">${calcLabour.toLocaleString()}</div>
-                  </div>
-                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
-                    <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 block">Transport</span>
-                    <div className="font-mono font-bold text-slate-900 dark:text-white mt-1">${calcTransport.toLocaleString()}</div>
-                  </div>
-                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
-                    <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 block">Suppliers</span>
-                    <div className="font-mono font-bold text-slate-900 dark:text-white mt-1">${calcSuppliers.toLocaleString()}</div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Real-time Math Output Card */}
-              <div
-                className={`p-5 sm:p-6 rounded-2xl border flex flex-col justify-between space-y-4 ${
-                  !isProfitable
-                    ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800/80 text-rose-950 dark:text-rose-100'
-                    : 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/80 text-emerald-950 dark:text-emerald-100'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between text-xs font-bold">
-                    <span className="flex items-center gap-1.5">
-                      {isProfitable ? (
-                        <CheckCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                      ) : (
-                        <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400" />
-                      )}
-                      Result
-                    </span>
-                    <span
-                      className={`px-2.5 py-1 rounded-lg text-xs font-bold ${
-                        !isProfitable ? 'bg-rose-500 text-white' : 'bg-emerald-500 text-slate-950'
-                      }`}
-                    >
-                      {!isProfitable ? 'Margin Too Low' : 'Profitable'}
-                    </span>
-                  </div>
-
-                  <div className="mt-4 space-y-2 text-xs">
-                    <div className="flex justify-between">
-                      <span className="opacity-80">Total Costs:</span>
-                      <span className="font-mono font-bold">${previewEconomics.totalCost.toLocaleString()}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="opacity-80">Estimated Profit:</span>
-                      <span className="font-mono font-bold">${previewEconomics.profit.toLocaleString()}</span>
-                    </div>
-                    <div className="flex justify-between pt-2 border-t border-slate-300/40 dark:border-white/10 font-bold text-sm">
-                      <span>Profit Margin:</span>
-                      <span className="font-mono font-bold">{previewEconomics.marginPercent}%</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="p-3.5 rounded-xl bg-white/90 dark:bg-slate-950/80 border border-slate-200 dark:border-white/10 text-xs shadow-xs">
-                  <span className="opacity-80 block text-[11px] text-slate-600 dark:text-slate-300">Recommended Minimum Quote:</span>
-                  <span className="font-mono text-base font-bold text-emerald-600 dark:text-emerald-400">
-                    ${Math.round(previewEconomics.minimumProfitablePrice).toLocaleString()}
-                  </span>
-                </div>
-              </div>
-            </div>
+            <button
+              onClick={() => setActiveTab('quick_calculator')}
+              className="px-5 py-3 rounded-2xl text-xs font-bold bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-md flex items-center justify-center gap-2 transition-transform active:scale-98 min-h-[44px] shrink-0 w-full sm:w-auto"
+            >
+              <span>Open Profit Calculator</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
           </div>
         </div>
 
@@ -332,11 +232,18 @@ export const StartPage: React.FC = () => {
           <div>MARGIN • Know Your Profit Before You Quote</div>
           <div className="flex items-center gap-3 text-slate-500 dark:text-slate-400">
             <button
+              onClick={() => setActiveTab('quick_calculator')}
+              className="text-emerald-600 dark:text-emerald-400 hover:underline font-semibold"
+            >
+              Profit Calculator
+            </button>
+            <span>•</span>
+            <button
               onClick={() => {
                 setDemoStep(1);
                 setActiveTab('flagship_demo');
               }}
-              className="text-emerald-600 dark:text-emerald-400 hover:underline font-semibold"
+              className="text-slate-700 dark:text-slate-300 hover:underline font-medium"
             >
               Interactive Demo
             </button>
