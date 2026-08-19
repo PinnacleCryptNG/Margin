@@ -103,7 +103,7 @@ const MainLayout: React.FC = () => {
           onToggleMobileNav={() => setIsMobileNavOpen(!isMobileNavOpen)}
         />
 
-        <main className="flex-1 overflow-y-auto bg-slate-50/80 dark:bg-slate-950/80 transition-colors">
+        <main id="margin-main-content" className="flex-1 overflow-y-auto bg-slate-50/80 dark:bg-slate-950/80 transition-colors">
           {renderActiveView()}
         </main>
       </div>

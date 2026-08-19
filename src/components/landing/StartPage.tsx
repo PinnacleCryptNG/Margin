@@ -15,6 +15,7 @@ import {
   Sliders,
   Calculator,
 } from 'lucide-react';
+import { BrandLogo } from '../common/BrandLogo';
 
 export const StartPage: React.FC = () => {
   const {
@@ -29,21 +30,13 @@ export const StartPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col selection:bg-emerald-500 selection:text-slate-950 transition-colors">
       {/* Top Navbar */}
-      <header className="h-20 border-b border-slate-200 dark:border-slate-800/80 bg-white/90 dark:bg-slate-950/80 backdrop-blur-md px-4 sm:px-8 lg:px-12 flex items-center justify-between sticky top-0 z-30 transition-colors">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-emerald-500 text-slate-950 font-black text-2xl flex items-center justify-center tracking-tight shadow-md">
-            M
-          </div>
-          <div>
-            <div className="font-bold tracking-tight text-slate-950 dark:text-white text-xl leading-none">MARGIN</div>
-            <div className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-1">
-              Profit Protection for Project Businesses
-            </div>
-          </div>
+      <header className="h-16 sm:h-20 border-b border-slate-200 dark:border-slate-800/80 bg-white/90 dark:bg-slate-950/80 backdrop-blur-md px-3 sm:px-8 lg:px-12 flex items-center justify-between sticky top-0 z-30 transition-colors">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <BrandLogo size="md" />
         </div>
 
         {/* Action Controls */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-3">
           {/* Theme Toggle Button */}
           <button
             onClick={toggleTheme}
@@ -57,7 +50,7 @@ export const StartPage: React.FC = () => {
           {/* Dedicated Calculator Link */}
           <button
             onClick={() => setActiveTab('quick_calculator')}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 flex items-center gap-1.5 transition-colors min-h-[40px] shadow-xs"
+            className="px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 flex items-center gap-1.5 transition-colors min-h-[40px] shadow-xs"
           >
             <Calculator className="w-3.5 h-3.5 text-emerald-500" />
             <span className="hidden sm:inline">Profit Calculator</span>
@@ -70,18 +63,18 @@ export const StartPage: React.FC = () => {
               setDemoStep(1);
               setActiveTab('flagship_demo');
             }}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-sm flex items-center gap-1.5 transition-all min-h-[40px]"
+            className="px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-sm flex items-center gap-1.5 transition-all min-h-[40px]"
           >
             <Sparkles className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Try Interactive Demo</span>
-            <span className="sm:hidden">Demo</span>
+            <span className="hidden md:inline">Try Interactive Demo</span>
+            <span className="md:hidden">Demo</span>
           </button>
 
           {/* Sign In / User Button */}
           {currentUser ? (
             <button
               onClick={() => setActiveTab(currentUser.role === 'customer' ? 'customer_portal' : 'overview')}
-              className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-800 dark:border-slate-700 flex items-center gap-2 min-h-[40px]"
+              className="px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-800 dark:border-slate-700 flex items-center gap-1.5 sm:gap-2 min-h-[40px]"
             >
               <UserCheck className="w-3.5 h-3.5 text-emerald-400" />
               <span className="hidden md:inline">Dashboard ({currentUser.name})</span>
@@ -90,10 +83,10 @@ export const StartPage: React.FC = () => {
           ) : (
             <button
               onClick={() => setActiveTab('auth')}
-              className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100 shadow-sm flex items-center gap-1.5 min-h-[40px]"
+              className="px-3 sm:px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100 shadow-sm flex items-center gap-1.5 min-h-[40px]"
             >
               <Lock className="w-3.5 h-3.5 text-slate-400 dark:text-slate-700" />
-              <span>Sign In</span>
+              <span className="hidden xs:inline">Sign In</span>
             </button>
           )}
         </div>

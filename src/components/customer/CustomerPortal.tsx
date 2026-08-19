@@ -19,6 +19,7 @@ import {
   Moon,
 } from 'lucide-react';
 import { formatCurrency } from '../../lib/economics';
+import { BrandLogo } from '../common/BrandLogo';
 import confetti from 'canvas-confetti';
 
 export const CustomerPortal: React.FC = () => {
@@ -100,40 +101,38 @@ export const CustomerPortal: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col selection:bg-emerald-500 selection:text-slate-950 transition-colors">
       {/* Customer Header */}
-      <header className="h-18 px-6 sm:px-10 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between sticky top-0 z-20 shadow-xs">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-emerald-500 text-slate-950 font-black text-xl flex items-center justify-center shadow-xs">
-            M
-          </div>
-          <div>
-            <div className="font-black text-slate-900 dark:text-white text-base tracking-tight flex items-center gap-2">
-              <span>{policy.name}</span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+      <header className="h-16 sm:h-18 px-3 sm:px-8 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between sticky top-0 z-20 shadow-xs">
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <BrandLogo size="sm" showSubtitle={false} />
+          <div className="min-w-0">
+            <div className="font-bold text-slate-900 dark:text-white text-sm sm:text-base tracking-tight flex items-center gap-2 truncate">
+              <span className="truncate">{policy.name}</span>
+              <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hidden sm:inline">
                 Client Portal
               </span>
             </div>
-            <div className="text-xs text-slate-500 dark:text-slate-400">
+            <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
               {getGreeting()}, <strong className="text-slate-900 dark:text-white">{currentUser?.name}</strong>
-              <span className="ml-2 font-mono text-[11px] text-slate-400 dark:text-slate-500">• {currentTimeString}</span>
+              <span className="ml-2 font-mono text-[11px] text-slate-400 dark:text-slate-500 hidden sm:inline">• {currentTimeString}</span>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white"
+            className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white min-h-[38px] min-w-[38px] flex items-center justify-center"
           >
             {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-sky-500" />}
           </button>
 
           <button
             onClick={logout}
-            className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 flex items-center gap-1.5"
+            className="px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 flex items-center gap-1.5 min-h-[38px]"
           >
             <LogOut className="w-3.5 h-3.5" />
-            <span>Sign Out</span>
+            <span className="hidden sm:inline">Sign Out</span>
           </button>
         </div>
       </header>

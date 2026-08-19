@@ -12,6 +12,7 @@ import {
   Sun,
   Moon,
 } from 'lucide-react';
+import { BrandLogo } from '../common/BrandLogo';
 
 export const AuthPage: React.FC = () => {
   const {
@@ -82,11 +83,9 @@ export const AuthPage: React.FC = () => {
       <div className="flex-1 flex items-center justify-center p-4 sm:p-6 my-4">
         <div className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl space-y-5 transition-colors">
           {/* Brand & Heading */}
-          <div className="text-center space-y-1.5">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500 text-slate-950 font-black text-xl flex items-center justify-center mx-auto shadow-md">
-              M
-            </div>
-            <h2 className="text-2xl font-bold text-slate-950 dark:text-white tracking-tight">
+          <div className="text-center space-y-2 flex flex-col items-center">
+            <BrandLogo size="lg" showSubtitle={false} />
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-950 dark:text-white tracking-tight pt-1">
               {isRegisterMode ? 'Create Your Account' : 'Sign In to MARGIN'}
             </h2>
             <p className="text-xs text-slate-600 dark:text-slate-400">

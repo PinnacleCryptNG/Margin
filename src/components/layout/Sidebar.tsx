@@ -21,6 +21,7 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { formatCurrency } from '../../lib/economics';
+import { BrandLogo } from '../common/BrandLogo';
 
 interface SidebarProps {
   isMobileOpen?: boolean;
@@ -66,7 +67,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isMobileOpen, onCloseMobile })
       {isMobileOpen && (
         <div
           onClick={onCloseMobile}
-          className="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-xs md:hidden"
+          className="fixed inset-0 z-40 bg-slate-950/70 backdrop-blur-xs md:hidden"
         />
       )}
 
@@ -79,27 +80,22 @@ export const Sidebar: React.FC<SidebarProps> = ({ isMobileOpen, onCloseMobile })
         <div className="p-4 border-b border-slate-800/80 flex items-center justify-between">
           <button
             onClick={() => handleNavClick('start')}
-            className="flex items-center gap-2.5 hover:opacity-90 transition-opacity text-left"
+            className="flex items-center gap-2 hover:opacity-90 transition-opacity text-left"
             title="Go to Start Page"
           >
-            <div className="w-8 h-8 rounded-lg bg-emerald-500 text-slate-950 font-black text-lg flex items-center justify-center tracking-tighter shadow-xs">
-              M
-            </div>
-            <div>
-              <div className="font-extrabold tracking-tight text-white text-base leading-none">MARGIN</div>
-              <div className="text-[10px] uppercase font-bold tracking-wider text-emerald-400 mt-0.5">Profit Protection</div>
-            </div>
+            <BrandLogo size="md" />
           </button>
           
           <div className="flex items-center gap-1.5">
-            <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-950 text-emerald-400 border border-emerald-800/60">
+            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-950 text-emerald-400 border border-emerald-800/60">
               ACTIVE
             </span>
             {/* Close Button on Mobile */}
             <button
               onClick={onCloseMobile}
-              className="p-1 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 md:hidden"
+              className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 md:hidden min-h-[36px] min-w-[36px] flex items-center justify-center"
               title="Close menu"
+              aria-label="Close menu"
             >
               <X className="w-5 h-5" />
             </button>

@@ -71,44 +71,44 @@ export const Header: React.FC<HeaderProps> = ({ onOpenNewEnquiry, onToggleMobile
 
   return (
     <>
-      <header className="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 flex items-center justify-between shrink-0 sticky top-0 z-20 transition-colors">
-        <div className="flex items-center gap-3">
+      <header className="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-3 sm:px-6 flex items-center justify-between shrink-0 sticky top-0 z-20 transition-colors">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           {/* Mobile Navigation Toggle Button */}
           <button
             onClick={onToggleMobileNav}
-            className="p-2 -ml-1 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 md:hidden focus:outline-none min-h-[44px] min-w-[44px] flex items-center justify-center"
+            className="p-2 -ml-1 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 md:hidden focus:outline-none min-h-[44px] min-w-[44px] flex items-center justify-center shrink-0"
             title="Open menu"
             aria-label="Open menu"
           >
             <Menu className="w-5 h-5" />
           </button>
 
-          <div>
-            <h1 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-tight leading-none">
+          <div className="min-w-0">
+            <h1 className="text-sm sm:text-base md:text-lg font-bold text-slate-900 dark:text-white tracking-tight leading-none truncate">
               {getTabTitle()}
             </h1>
-            <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1.5 sm:gap-2">
-              <span className="font-medium text-slate-700 dark:text-slate-300">{getGreeting()}</span>
+            <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1 sm:gap-1.5 truncate">
+              <span className="font-medium text-slate-700 dark:text-slate-300 truncate">{getGreeting()}</span>
               {currentUser && (
                 <>
                   <span className="text-slate-300 dark:text-slate-700 hidden sm:inline">•</span>
-                  <span className="text-slate-600 dark:text-slate-400 hidden sm:inline">{currentUser.name}</span>
+                  <span className="text-slate-600 dark:text-slate-400 hidden sm:inline truncate">{currentUser.name}</span>
                 </>
               )}
-              <span className="text-slate-300 dark:text-slate-700">•</span>
-              <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
-                Target: {policy.minimumMarginPercent}% margin
+              <span className="text-slate-300 dark:text-slate-700 hidden xs:inline">•</span>
+              <span className="text-emerald-600 dark:text-emerald-400 font-semibold truncate hidden xs:inline">
+                Target: {policy.minimumMarginPercent}%
               </span>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 sm:gap-2.5">
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           {/* Start / Home Page shortcut */}
           <button
             onClick={() => setActiveTab('start')}
-            className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors min-h-[40px] min-w-[40px] flex items-center justify-center"
-            title="Go to Home / Calculator"
+            className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors min-h-[38px] min-w-[38px] flex items-center justify-center"
+            title="Go to Start Page"
           >
             <Home className="w-4 h-4" />
           </button>
@@ -117,7 +117,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenNewEnquiry, onToggleMobile
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors min-h-[40px] min-w-[40px] flex items-center justify-center"
+            className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors min-h-[38px] min-w-[38px] flex items-center justify-center"
             title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
           >
             {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-sky-500" />}
@@ -126,20 +126,21 @@ export const Header: React.FC<HeaderProps> = ({ onOpenNewEnquiry, onToggleMobile
           {/* Flagship Guided Demo Button */}
           <button
             onClick={() => setActiveTab('flagship_demo')}
-            className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all min-h-[40px] ${
+            className={`px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all min-h-[38px] ${
               activeTab === 'flagship_demo'
                 ? 'bg-emerald-600 text-white shadow-xs'
                 : 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/80 hover:bg-emerald-100 dark:hover:bg-emerald-900/80'
             }`}
           >
             <Sparkles className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span className="hidden sm:inline">Interactive Demo</span>
+            <span className="hidden md:inline">Interactive Demo</span>
+            <span className="md:hidden hidden xs:inline">Demo</span>
           </button>
 
           {/* Quick Scenario Simulator Shortcut */}
           <button
             onClick={() => setActiveTab('simulator')}
-            className="hidden lg:flex px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 items-center gap-1.5 transition-colors min-h-[40px]"
+            className="hidden lg:flex px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 items-center gap-1.5 transition-colors min-h-[38px]"
           >
             <Sliders className="w-3.5 h-3.5 text-slate-500" />
             <span>What-If</span>
@@ -148,7 +149,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenNewEnquiry, onToggleMobile
           {/* New Enquiry Button */}
           <button
             onClick={onOpenNewEnquiry}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-100 shadow-xs flex items-center gap-1.5 transition-all min-h-[40px]"
+            className="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-100 shadow-xs flex items-center gap-1.5 transition-all min-h-[38px]"
           >
             <Plus className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">New Enquiry</span>
@@ -159,7 +160,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenNewEnquiry, onToggleMobile
             <button
               onClick={logout}
               title="Sign Out"
-              className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 transition-colors min-h-[40px] min-w-[40px] flex items-center justify-center"
+              className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 transition-colors min-h-[38px] min-w-[38px] flex items-center justify-center"
             >
               <LogOut className="w-4 h-4" />
             </button>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useMargin } from '../../context/MarginContext';
 import {
   Sparkles,
@@ -14,8 +14,10 @@ import {
   Brain,
   FileCheck,
   ChevronRight,
+  Download,
 } from 'lucide-react';
 import { formatCurrency } from '../../lib/economics';
+import { DownloadDemoScriptModal } from './DownloadDemoScriptModal';
 import confetti from 'canvas-confetti';
 
 export const FlagshipDemoFlow: React.FC = () => {
@@ -37,6 +39,8 @@ export const FlagshipDemoFlow: React.FC = () => {
     setActiveJobId,
     setActiveOpportunityId,
   } = useMargin();
+
+  const [showDownloadModal, setShowDownloadModal] = useState(false);
 
   const opp = opportunities.find((o) => o.id === 'opp_flagship') || opportunities[0];
 
@@ -74,6 +78,14 @@ export const FlagshipDemoFlow: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2">
+            <button
+              onClick={() => setShowDownloadModal(true)}
+              className="px-3.5 py-1.5 text-xs font-bold text-slate-900 dark:text-slate-100 bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-300 dark:border-emerald-800 hover:bg-emerald-200 dark:hover:bg-emerald-900 rounded-xl flex items-center gap-1.5 transition-transform active:scale-95"
+              title="Download presentation script & flow data"
+            >
+              <Download className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              <span>Download Demo Script</span>
+            </button>
             <button
               onClick={resetDemo}
               className="px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl flex items-center gap-1 transition-colors"
@@ -408,6 +420,12 @@ export const FlagshipDemoFlow: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* Download Demo Flow Modal */}
+      <DownloadDemoScriptModal
+        isOpen={showDownloadModal}
+        onClose={() => setShowDownloadModal(false)}
+      />
     </div>
   );
 };
